@@ -1,23 +1,21 @@
-// swift-tools-version:5.3
+// swift-tools-version:5.6
 import PackageDescription
 
 let package = Package(
     name: "SudASR",
-    platforms: [.iOS("11.0")],
+    platforms: [.iOS("15.0")],
     products: [
-        .library(name: "SudASR", targets: ["SudASR", "MicrosoftCognitiveServicesSpeech"]),
-        .library(name: "SudASRBase", targets: ["SudASR"])
+        .library(name: "SudASR", targets: ["SUDASRIntegration", "MicrosoftCognitiveServicesSpeech"]),
+        .library(name: "SudASRBase", targets: ["SUDASRIntegration"])
     ],
+    dependencies: [.package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.2.0")],
     targets: [
-        .binaryTarget(
-            name: "SudASR",
-            url: "https://resource.sud.tech/developer/sdk/ios/SudASR-iOS-1.6.3.1451.zip",
-            checksum: "a896f30617fd3116c7f43aced98d572376848ed7a9b2ec604392e47cae4e1c01"
-        ),
-        .binaryTarget(
-            name: "MicrosoftCognitiveServicesSpeech",
+        .target(name: "SUDASRIntegration", dependencies: [
+            "SUDASR", .product(name: "SUDCore", package: "sud-core-ios")
+        ]),
+        .binaryTarget(name: "SUDASR", url: "https://nexus.sud.center/repository/ios/3.x/3.2.0/SudASR/SUDASR-iOS-v3.2.0.1502.zip", checksum: "e74536799311f921432303702441471ff759138a3a14210d6dadf2b1526abf15"),
+        .binaryTarget(name: "MicrosoftCognitiveServicesSpeech",
             url: "https://csspeechstorage.blob.core.windows.net/drop/1.40.0/MicrosoftCognitiveServicesSpeech-XCFramework-1.40.0.zip",
-            checksum: "66a926e16372167d87ce47a66e901b56c039429c496525d81000d4b1d75bd941"
-        )
+            checksum: "66a926e16372167d87ce47a66e901b56c039429c496525d81000d4b1d75bd941")
     ]
 )
